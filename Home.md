@@ -4,6 +4,26 @@ Tuckr is a dotfile manager as well as a symlink farm. It aims to reduce the amou
 Since simplicity is at the core of GNU Stow and one of the goals of this project's goal, the tool tries as much as possible to avoid any sort of configuration file and instead is opinionated on how dotfile repos should be structured.
 
 ## How does Tuckr work?
+### Dotfiles directory
+With tuckr all dotfiles have to be on a dotfile directory so that it can know about their existence and keep track of them. Tuckr aims to comply with system standards, so it uses the system's desired config directory, there's no way to use a custom config path (at least for now, or until I have been convinced that there should be alternative paths).
+
+Tuckr looks up the following paths for dotfiles:
+
+| Platform       | Config Path                                | Home Path            |
+| -------------- | ------------------------------------------ | -------------------- |
+| Linux/BSDs/etc | $HOME/.config/dotfiles                     | $HOME/.dotfiles      |
+| MacOS          | $HOME/Library/Application Support/dotfiles | $HOME/.dotfiles      |
+| Windows        | %HomePath%\AppData\Roaming/dotfiles        | %HomePath%/.dotfiles |
+
+The dotfiles directory itself uses the following structure:
+```sh
+dotfiles
+├── Configs # Stores all configurations files
+├── Secrets # Stores encrypted files
+└── Hooks # Stores scripts that configure the system
+```
+
+
 ### Dotfile validation
 All dotfiles are stored inside a `Configs` directory where each directory in it is related to a certain group or program. Tuckr uses this to group the dotfiles and examine the state of these groups in the host machine. It achieves this by going through the file system and checking where symlinks point to:
 - if it points to the related dotfile in the repo it's deemed as `symlinked`
