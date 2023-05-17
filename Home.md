@@ -4,7 +4,7 @@ Tuckr is a dotfile manager as well as a symlink farm. It aims to reduce the amou
 Since simplicity is at the core of GNU Stow and one of the goals of this project's goal, the tool tries as much as possible to avoid any sort of configuration file and instead is opinionated on how dotfile repos should be structured.
 
 ## How does Tuckr work?
-### How dotfile validation works
+### Dotfile validation
 All dotfiles are stored inside a `Configs` directory where each directory in it is related to a certain group or program. Tuckr uses this to group the dotfiles and examine the state of these groups in the host machine. It achieves this by going through the file system and checking where symlinks point to:
 - if it points to the related dotfile in the repo it's deemed as `symlinked`
 - if it's not a symlinked it's deemed as `unsymlinked`
@@ -15,3 +15,10 @@ All these checks are done right after the program's execution starts. Once the e
 Some commands work only on dotfiles with certain statuses, such as:
 - add: works on `not_symlinked` and `not_owned` if conflicts are being resolved
 - rm: works on `symlinked` only
+
+### Hooks
+Hooks are just a basic finite state machine that decides when to symlink dotfiles along with running some scripts.
+It runs in 3 phases:
+Prehook -> Symlink -> Posthook
+
+Both the prehook and posthook phases are script running phases, you can run anything in those phases as long as you have a script prefixed with either `post_` or `pre_`. This is useful when you have to run a setup, then symlink the program and then run some sort of final configuration on said program. 
