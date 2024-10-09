@@ -43,11 +43,18 @@ $ tuckr rm foo bar
 ```
 
 ## Globbing and exluding programs
-Globbing and exlusion are mostly only useful together. All commands related to setting up dotfiles allow this. 
+**Globbing** permits you to select every group at once. 
+if there are conditional groups, only the groups that are valid on your platform will be selected, if you still wanted to use conditional groups that would not be valid you would have to type them out manually.
+
+```
+$ tuckr add \*
+```
+
+**Exclusion** permits you to exclude certain groups, it always works but it's its most useful when paired with globbing:
 ```
 $ tuckr add \* -e foo,bar
 $ tuckr rm \* -e foo,bar
 ```
 
-**Note:** on some systems the glob symbol `*` is not part of the shell's operators and thus do not have to be escaped.
+**Note:** on some systems the glob symbol `*` is not part of the shell's operators and thus do not need to be escaped.
 
