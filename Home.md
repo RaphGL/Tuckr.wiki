@@ -13,7 +13,7 @@ Tuckr looks up the following paths for dotfiles:
 | -------------- | ------------------------------------------ | -------------------- |
 | Linux/BSDs/etc | $HOME/.config/dotfiles                     | $HOME/.dotfiles      |
 | MacOS          | $HOME/Library/Application Support/dotfiles | $HOME/.dotfiles      |
-| Windows        | %HomePath%\AppData\Roaming/dotfiles        | %HomePath%/.dotfiles |
+| Windows        | %HomePath%\AppData\Roaming\dotfiles        | %HomePath%\.dotfiles |
 
 The dotfiles directory itself uses the following structure:
 ```sh
@@ -25,10 +25,10 @@ dotfiles
 
 
 ### Dotfile validation
-All dotfiles are stored inside a `Configs` directory where each directory in it is related to a certain group or program. Tuckr uses this to group the dotfiles and examine the state of these groups in the host machine. It achieves this by going through the file system and checking where symlinks point to:
+All dotfiles are stored inside the `Configs` directory where each directory in it is related to a certain group or program. Tuckr uses this to group the dotfiles and examine the state of these groups in the host machine. It achieves this by going through the file system and checking where symlinks point to:
 - if it points to the related dotfile in the repo it's deemed as `symlinked`
 - if it's not symlinked it's deemed as `unsymlinked`
-- if it's a symlink but points to somewhere else it's put on `not_owned` to indicate that it's in conflict
+- if it's a symlink but points somewhere else it's put on `not_owned` to indicate that it's in conflict
 
 All these checks are done right after the program's execution starts. Once the entire repo is mapped to either one of those states. The actual command execution starts.
 
@@ -37,11 +37,13 @@ Some commands work only on dotfiles with certain statuses, such as:
 - rm: works on `symlinked` only
 
 ### Hooks
-Hooks are just a basic finite state machine that decides when to symlink dotfiles along with running some scripts.
+Hooks are just a way to run some setup scripts before and after symlinking your dotfiles.
 It runs in 3 phases:
+
 Prehook -> Symlink -> Posthook
 
-Both the prehook and posthook phases are script running phases, you can run anything in those phases as long as you have a script prefixed with either `post_` or `pre_`. This is useful when you have to run a setup, then symlink the program and then run some sort of final configuration on said program. 
+Prehook and Posthook are phases when scripts are run. As long as your scripts are prefixed by a `post_` and `pre_` tuckr will run them in the correct phase of the setup. 
+Most scripts will likely not matter if they're run before or after having the dotfiles symlinked, but sometimes this is useful. 
 
 ### Secrets
 Secrets are encrypted files using the chacha20poly1305 encryption algorithm to securely store information sensitive configuration. This is useful for storing environment related stuff or any file related to one's system configuration that might be too sensitive to  store plainly. 
