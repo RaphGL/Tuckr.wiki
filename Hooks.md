@@ -22,3 +22,23 @@ If one has a neovim config, where one needs to download a plugin manager (packer
 1. Prehook: install the neovim libraries for npm and pip and download packer
 2. Symlink: symlink neovim configs (if previous step was successful)
 3. Posthook: run command to install plugins with packer and install all LSPs with mason
+
+## Listing hooks
+If you want to know which hooks are available run:
+```sh
+$ tuckr ls hooks
+```
+This will print a table informing you about which hooks are available and you'll either have a tick or an X.
+- A tick means that there's a pre-hook or post-hook available
+- An X means that there's no pre-hook or post-hook set up
+```
+                                      
+    ╭───────┬─────────┬──────────╮    
+    │ Group │ Prehook │ Posthook │    
+    ├───────┼─────────┼──────────┤    
+    │ nvim  │    ✗    │    ✓     │    
+    │ tmux  │    ✓    │    ✗     │    
+    │ zsh   │    ✓    │    ✗     │    
+    ╰───────┴─────────┴──────────╯    
+                                      
+```
