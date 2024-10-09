@@ -20,7 +20,7 @@ And it will give you the status for dotfiles in this repo
 
 If you're using the unsuffixed `dotfiles`, no profile flag is needed. So you can consider that one your `default` profile. 
 
-### Listing profiles
+## Listing profiles
 This command lists every profiles that are available in the machine
 ```sh
 $ tuckr ls profiles
