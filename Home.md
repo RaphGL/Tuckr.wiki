@@ -50,13 +50,3 @@ Secrets are encrypted files using the chacha20poly1305 encryption algorithm to s
 
 This exists only as convenience for those that just want to store some secrets quickly and don't care much about how it's being done (the command handles everything for you, all you have to know is the file name and the group name).
 If you have a specific set of requirements that ought to be met in production, this probably will not suffice.
-
-## Profiles
-A profile is a way to keep dotfiles in different repos in the same machine. 
-Say you have dotfiles that are personal and others that should only be for work and is on a private repo. 
-
-You could attempt to deploy it with tuckr, but you would either have to:
-1. make the private work repo a submodule and have tuckr dump every dotfile as one group
-2. make your work dotfiles part of your personal one (which might not be feasible)
-
-So profiles essentially fix this by allowing you to change profiles.
