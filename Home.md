@@ -50,3 +50,25 @@ Secrets are encrypted files using the chacha20poly1305 encryption algorithm to s
 
 This exists only as convenience for those that just want to store some secrets quickly and don't care much about how it's being done (the command handles everything for you, all you have to know is the file name and the group name).
 If you have a specific set of requirements that ought to be met in production, this probably will not suffice.
+
+## Conditional groups
+Conditional deployment is used when a dotfile should only be deployed on a specific platform. All you have to do is add a suffix for the platform it is valid on and it will be ignored on every other platform by tuckr.
+
+Example:
+```
+Configs
+├── config
+├── config_unix # deployed on any unix system
+├── config_linux # only on linux
+├── config_macos # only on macos
+└── config_windows # only on windows
+```
+The conditional groups are treated as if they were files in the regular group. So if you were on windows the `config` and `config_windows` groups are treated as one when you use `config`.
+
+If for some reason you need to only use the conditional group and ignore normal group, you can just name it explicitly `config_windows` or whatever, in the command you're running. Eg: `tuckr rm config_linux` (this won't remove `config`)
+
+---
+
+Any of the [options available](https://doc.rust-lang.org/reference/conditional-compilation.html#target_os) on Rust's target_family and target_os are valid targets.
+
+Conditional groups are valid on hooks and configs but aren't used for secrets at all, since you're gonna be calling those explicitly every time anyway and they're not really aware of your configs (since the decrypted file will never be symlinked).
