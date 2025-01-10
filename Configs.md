@@ -42,7 +42,7 @@ $ tuckr rm foo
 $ tuckr rm foo bar
 ```
 
-## Globbing and exluding programs
+## Globbing and excluding programs
 **Globbing** permits you to select every group at once. 
 if there are conditional groups, only the groups that are valid on your platform will be selected, if you still wanted to use conditional groups that would not be valid you would have to type them out manually.
 
