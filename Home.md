@@ -72,3 +72,13 @@ If for some reason you need to only use the conditional group and ignore normal 
 Any of the [options available](https://doc.rust-lang.org/reference/conditional-compilation.html#target_os) on Rust's target_family and target_os are valid targets.
 
 Conditional groups are valid on hooks and configs but aren't used for secrets at all, since you're gonna be calling those explicitly every time anyway and they're not really aware of your configs (since the decrypted file will never be symlinked).
+
+## Overriding the default
+By default tuckr will use your $HOME to symlink things and your dotfiles have to be on the standard config directory for you platform. This is generally the most desirable behavior. But if for some reason you don't like this and/or need to use other directories, you can set the `TUCKR_HOME` and `TUCKR_TARGET` environment variables to override the default behavior. 
+
+- `TUCKR_HOME`:
+This is the parent directory of your dotfiles. So if you have your dotfiles in `~/.config/dotfiles/` then TUCKR_HOME is `~/.config`.
+- `TUCKR_TARGET`:
+This is the place from which all your dotfiles' deployed paths will be computed. By default this is `$HOME` on Unix-like systems and `%USERPROFILE%` on Windows.
+
+One use case for override these is if you're on a multi-user system and need to manage configurations for multiple users. So you can set `TUCKR_HOME` to your dotfiles and then `TUCKR_TARGET` to the place other user's home directory. 
