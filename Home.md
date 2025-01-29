@@ -65,7 +65,16 @@ Configs
 ```
 The conditional groups are treated as if they were files in the regular group. So if you were on windows the `config` and `config_windows` groups are treated as one when you use `config`.
 
-If for some reason you need to only use the conditional group and ignore normal group, you can just name it explicitly `config_windows` or whatever, in the command you're running. Eg: `tuckr rm config_linux` (this won't remove `config`)
+for some reason you need to only use the conditional group and ignore normal group, you can just name it explicitly `config_windows` or whatever, in the command you're running. Eg: `tuckr rm config_linux` (this won't remove `config`)
+
+### Dotfile fallback
+Another nice thing about conditional dotfiles as well is that they fallback. So you can have the same config file multiple times in different conditional groups and tuckr won't complain. It will choose the most specific one for your platform.
+
+Fallback order (in order of priority):
+1. OS family: unix, windows 
+2. OS name (e.g: linux, freebsd, macos)
+3. Non conditional groups (groups without a valid target suffix)   
+
 
 ---
 
