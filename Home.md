@@ -71,8 +71,8 @@ for some reason you need to only use the conditional group and ignore normal gro
 Another nice thing about conditional dotfiles as well is that they fallback. So you can have the same config file multiple times in different conditional groups and tuckr won't complain. It will choose the most specific one for your platform.
 
 Fallback order (in order of priority):
-1. OS family: unix, windows 
-2. OS name (e.g: linux, freebsd, macos)
+1. OS name (e.g: linux, freebsd, macos)
+2. OS family: unix, windows 
 3. Non conditional groups (groups without a valid target suffix)   
 
 
