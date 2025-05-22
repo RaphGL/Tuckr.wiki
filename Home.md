@@ -82,6 +82,10 @@ Any of the [options available](https://doc.rust-lang.org/reference/conditional-c
 
 Conditional groups are valid on hooks and configs but aren't used for secrets at all, since you're gonna be calling those explicitly every time anyway and they're not really aware of your configs (since the decrypted file will never be symlinked).
 
+## Environment variables and root targeting
+> [!NOTE]
+> TODO: Write about how env vars and root targets are used and what's their priority when being expanded (aka: last occurrence wins)
+
 ## Overriding the default behavior
 By default tuckr will use your $HOME to symlink things and your dotfiles have to be on the standard config directory for you platform. This is generally the most desirable behavior. But if for some reason you don't like this and/or need to use other directories, you can set the `TUCKR_HOME` and `TUCKR_TARGET` environment variables to override the default behavior. 
 
