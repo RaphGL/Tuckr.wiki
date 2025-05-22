@@ -13,7 +13,7 @@ Tuckr looks up the following paths for dotfiles:
 | -------------- | ------------------------------------------ | -------------------- |
 | Linux/BSDs/etc | $HOME/.config/dotfiles                     | $HOME/.dotfiles      |
 | MacOS          | $HOME/Library/Application Support/dotfiles | $HOME/.dotfiles      |
-| Windows        | %HomePath%\AppData\Roaming\dotfiles        | %HomePath%\.dotfiles |
+| Windows        | %HomePath%\AppData\Roaming\dotfiles        | %HomePath%\\.dotfiles |
 
 The dotfiles directory itself uses the following structure:
 ```sh
@@ -83,8 +83,6 @@ Any of the [options available](https://doc.rust-lang.org/reference/conditional-c
 Conditional groups are valid on hooks and configs but aren't used for secrets at all, since you're gonna be calling those explicitly every time anyway and they're not really aware of your configs (since the decrypted file will never be symlinked).
 
 ## Environment variables and root targeting
-> [!NOTE]
-> TODO: Write about how env vars and root targets are used and what's their priority when being expanded (aka: last occurrence wins)
 
 In tuckr it's also possible to use environment variables as paths or to deploy dotfiles starting from the root directory. 
 These work by using either the `%` prefix to refer to an environment variable or the `^` prefix to target the root directory. 
