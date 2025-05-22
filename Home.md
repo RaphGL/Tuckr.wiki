@@ -86,6 +86,37 @@ Conditional groups are valid on hooks and configs but aren't used for secrets at
 > [!NOTE]
 > TODO: Write about how env vars and root targets are used and what's their priority when being expanded (aka: last occurrence wins)
 
+In tuckr it's also possible to use environment variables as paths or to deploy dotfiles starting from the root directory. 
+These work by using either the `%` prefix to refer to an environment variable or the `^` prefix to target the root directory. 
+
+For example if you set an environment variable `PROGRAM_PATH` to `/home/user/Documents/program` and you have a dotfile with this file structure:
+```
+program
+└── %PROGRAM_PATH
+    └── config.txt
+```
+Tuckr will expand it to `/home/user/Documents/program/config.txt`.
+
+If you have a dotfile:
+```
+xorg
+└── ^etc
+    └── X11
+```
+This will be expanded to `/etc/X11`. 
+
+Bear in mind that this can be anywhere inside your dotfile group, wherever it is the expansion will always be the same. 
+You can even put one inside the other and the last one to occur is the one that takes precedence. 
+For example if you have:
+```
+xorg
+└── ^etc
+    └── %PROGRAM_PATH
+        └── some_file
+```
+Then `some_file` will end up in whatever path was in this variable and not in root.
+If it were the other way around (`xorg/%PROGRAM_PATH/^etc/some_file`) then it would be in root but not in the path in the environment variable.
+
 ## Overriding the default behavior
 By default tuckr will use your $HOME to symlink things and your dotfiles have to be on the standard config directory for you platform. This is generally the most desirable behavior. But if for some reason you don't like this and/or need to use other directories, you can set the `TUCKR_HOME` and `TUCKR_TARGET` environment variables to override the default behavior. 
 
