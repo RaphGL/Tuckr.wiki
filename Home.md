@@ -61,7 +61,8 @@ Configs
 ├── config_unix # deployed on any unix system
 ├── config_linux # only on linux
 ├── config_macos # only on macos
-└── config_windows # only on windows
+├── config_windows # only on windows
+└── config_wsl # only on Windows Subsystem for Linux (WSL)
 ```
 The conditional groups are treated as if they were files in the regular group. So if you were on windows the `config` and `config_windows` groups are treated as one when you use `config`.
 
