@@ -58,15 +58,18 @@ Example:
 ```
 Configs
 ├── config
-├── config_unix # deployed on any unix system
-├── config_linux # only on linux
-├── config_macos # only on macos
-├── config_windows # only on windows
-└── config_wsl # only on Windows Subsystem for Linux (WSL)
+├── config_unix          // deployed on any unix system
+├── config_linux         // only on linux
+├── config_macos         // only on macos
+├── config_windows       // only on windows
+├── config_wsl           // only on Windows Subsystem for Linux (WSL)
+└── config_#customtarget // custom target set by the user, mostly useful through scripting
 ```
 The conditional groups are treated as if they were files in the regular group. So if you were on windows the `config` and `config_windows` groups are treated as one when you use `config`.
 
 for some reason you need to only use the conditional group and ignore normal group, you can just name it explicitly `config_windows` or whatever, in the command you're running. Eg: `tuckr rm config_linux` (this won't remove `config`)
+
+Sometimes you might have some files that target the same platform but will be deployed to different machines, or you want to choose which ones to deploy based on some heuristics you came up with. Tuckr provides custom targets for that. You can enable targets you made yourself by just using `-t` or setting the `TUCKR_CUSTOM_TARGETS` environment variable (values are separated by a `,`). Custom target names start with a `#`. For example you could have a `group_#raspberrypi` target and a `group_#desktop` and only enable one of these targets for each of these platforms while both are being run under linux.
 
 ### Dotfile fallback
 Another nice thing about conditional dotfiles as well is that they fallback. So you can have the same config file multiple times in different conditional groups and tuckr won't complain. It will choose the most specific one for your platform.
@@ -125,3 +128,5 @@ This is the parent directory of your dotfiles. So if you have your dotfiles in `
 This is the place from which all your dotfiles' deployed paths will be computed. By default this is `$HOME` on Unix-like systems and `%USERPROFILE%` on Windows.
 
 One use case for override these is if you're on a multi-user system and need to manage configurations for multiple users. So you can set `TUCKR_HOME` to your dotfiles and then `TUCKR_TARGET` to the place other user's home directory. 
+
+`TUCKR_CUSTOM_TARGETS` - Custom targets are set by the `-t`/`--target` flags but they can be made to always be enabled by using this environment variables. The variable uses the same syntax as the flag: `TUCKR_CUSTOM_TARGETS="target1,target2"`
