@@ -62,29 +62,33 @@ Configs
 ├── config_linux         // only on linux
 ├── config_macos         // only on macos
 ├── config_windows       // only on windows
-├── config_wsl           // only on Windows Subsystem for Linux (WSL)
-└── config_#customtarget // custom target set by the user, mostly useful through scripting
+└── config_wsl           // only on Windows Subsystem for Linux (WSL)
 ```
 The conditional groups are treated as if they were files in the regular group. So if you were on windows the `config` and `config_windows` groups are treated as one when you use `config`.
 
 for some reason you need to only use the conditional group and ignore normal group, you can just name it explicitly `config_windows` or whatever, in the command you're running. Eg: `tuckr rm config_linux` (this won't remove `config`)
 
-Sometimes you might have some files that target the same platform but will be deployed to different machines, or you want to choose which ones to deploy based on some heuristics you came up with. Tuckr provides custom targets for that. You can enable targets you made yourself by just using `-t` or setting the `TUCKR_CUSTOM_TARGETS` environment variable (values are separated by a `,`). Custom target names start with a `#`. For example you could have a `group_#raspberrypi` target and a `group_#desktop` and only enable one of these targets for each of these platforms while both are being run under linux.
-
 ### Dotfile fallback
 Another nice thing about conditional dotfiles as well is that they fallback. So you can have the same config file multiple times in different conditional groups and tuckr won't complain. It will choose the most specific one for your platform.
 
 Fallback order (in order of priority):
-1. OS name (e.g: linux, freebsd, macos)
-2. OS family: unix, windows 
-3. Non conditional groups (groups without a valid target suffix)   
-
-
+1. Custom targets
+2. OS name (e.g: linux, freebsd, macos)
+3. OS family: unix, windows 
+4. Non conditional groups (groups without a valid target suffix)   
 ---
 
 Any of the [options available](https://doc.rust-lang.org/reference/conditional-compilation.html#target_os) on Rust's target_family and target_os are valid targets.
 
 Conditional groups are valid on hooks and configs but aren't used for secrets at all, since you're gonna be calling those explicitly every time anyway and they're not really aware of your configs (since the decrypted file will never be symlinked).
+
+### Custom targets
+You might have noticed that the highest priority is a custom target. Custom targets are targets whose target names start with a `#`. They're mostly meant to be used as a way to deploy different variants of a file when under the same platform.
+
+For example if you're running on linux but have a raspberry pi and a desktop and want different configs to be used for a certain program you can create a `group_#raspberrypi` and `group_#dekstop`. Then you can pick which to choose by using `tuckr -t raspberrypi add group` to tell tuckr that raspberry pi is a valid target right now. 
+
+If you want this to always be the case you can set it in the `TUCKR_CUSTOM_TARGETs` enviroment variable. Both the flag and environment variable support multiple targets, they can be define like so: `-t raspberrypi,desktop,workpc`.
+
 
 ## Environment variables and root targeting
 
@@ -128,5 +132,3 @@ This is the parent directory of your dotfiles. So if you have your dotfiles in `
 This is the place from which all your dotfiles' deployed paths will be computed. By default this is `$HOME` on Unix-like systems and `%USERPROFILE%` on Windows.
 
 One use case for override these is if you're on a multi-user system and need to manage configurations for multiple users. So you can set `TUCKR_HOME` to your dotfiles and then `TUCKR_TARGET` to the place other user's home directory. 
-
-`TUCKR_CUSTOM_TARGETS` - Custom targets are set by the `-t`/`--target` flags but they can be made to always be enabled by using this environment variables. The variable uses the same syntax as the flag: `TUCKR_CUSTOM_TARGETS="target1,target2"`
