@@ -87,7 +87,7 @@ You might have noticed that the highest priority is a custom target. Custom targ
 
 For example if you're running on linux but have a raspberry pi and a desktop and want different configs to be used for a certain program you can create a `group_#raspberrypi` and `group_#dekstop`. Then you can pick which to choose by using `tuckr -t raspberrypi add group` to tell tuckr that raspberry pi is a valid target right now. 
 
-If you want this to always be the case you can set it in the `TUCKR_CUSTOM_TARGETs` enviroment variable. Both the flag and environment variable support multiple targets, they can be define like so: `-t raspberrypi,desktop,workpc`.
+If you want this to always be the case you can set it in the `TUCKR_CUSTOM_TARGETS` enviroment variable. Both the flag and environment variable support multiple targets, they can be define like so: `-t raspberrypi,desktop,workpc`.
 
 
 ## Environment variables and root targeting
