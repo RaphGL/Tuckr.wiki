@@ -132,3 +132,16 @@ This is the parent directory of your dotfiles. So if you have your dotfiles in `
 This is the place from which all your dotfiles' deployed paths will be computed. By default this is `$HOME` on Unix-like systems and `%USERPROFILE%` on Windows.
 
 One use case for override these is if you're on a multi-user system and need to manage configurations for multiple users. So you can set `TUCKR_HOME` to your dotfiles and then `TUCKR_TARGET` to the place other user's home directory. 
+
+## Debugging
+If you're trying to figure out what will happen or where things will go. You can dry run whatever command you're trying to run.
+
+Dry running means that tuckr will tell you what actions it will take but it won't really do them.
+If you do dry run and nothing is printed. That just means that there's nothing to do and whatever tuckr would do has already been done. 
+
+You can dry run by just putting the `-n` or `--dry-run` flag after tuckr. Examples:
+```sh
+$ tuckr -n add \*
+$ tuckr -n add -f zsh
+$ tuckr -n set neovim
+```
