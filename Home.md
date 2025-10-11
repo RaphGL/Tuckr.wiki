@@ -124,14 +124,14 @@ Then `some_file` will end up in whatever path was in this variable and not in ro
 If it were the other way around (`xorg/%PROGRAM_PATH/^etc/some_file`) then it would be in root but not in the path in the environment variable.
 
 ## Overriding the default behavior
-By default tuckr will use your $HOME to symlink things and your dotfiles have to be on the standard config directory for you platform. This is generally the most desirable behavior. But if for some reason you don't like this and/or need to use other directories, you can set the `TUCKR_HOME` and `TUCKR_TARGET` environment variables to override the default behavior. 
+By default tuckr will use your `$HOME` to symlink things and your dotfiles have to be on the standard config directory for your platform. This is generally the most desirable behavior. But if for some reason you don't like this and/or need to use other directories, you can set the `TUCKR_HOME` and `TUCKR_TARGET` environment variables to override the default behavior. 
 
-- `TUCKR_HOME`:
-This is the parent directory of your dotfiles. So if you have your dotfiles in `~/.config/dotfiles/` then TUCKR_HOME is `~/.config`.
+- `TUCKR_HOME`: 
+parent directory for your dotfiles. It assumes that your dotfiles directory is named as `dotfiles`.
 - `TUCKR_TARGET`:
-This is the place from which all your dotfiles' deployed paths will be computed. By default this is `$HOME` on Unix-like systems and `%USERPROFILE%` on Windows.
+the base directory from which all dotfiles will be deployed (with the exception of root targeting files). By default this is `$HOME` on UNIX-like systems and `%USERPROFILE%` on Windows.
 
-One use case for override these is if you're on a multi-user system and need to manage configurations for multiple users. So you can set `TUCKR_HOME` to your dotfiles and then `TUCKR_TARGET` to the place other user's home directory. 
+Another use case for overriding these is if you're managing dotfiles for many users, you can then set these variables to change where to look for and where to deploy the dotfiles.
 
 ## Debugging
 If you're trying to figure out what will happen or where things will go. You can dry run whatever command you're trying to run.
