@@ -55,11 +55,15 @@ If you try to use `tuckr add -f \*` to try to override every conflict, this won'
 $ tuckr add \*
 ```
 
-**Exclusion** permits you to exclude certain groups, it always works but it's its most useful when paired with globbing:
-```
-$ tuckr add \* -e foo,bar
-$ tuckr rm \* -e foo,bar
-```
-
 **Note:** on some systems the glob symbol `*` is not part of the shell's operators and thus do not need to be escaped.
+
+---
+
+**Exclusion** permits you to exclude specified groups
+```
+$ tuckr a firefox nvim hyprland -e firefox
+$ tuckr a \* -e firefox,nvim,hyperland
+```
+Exclusion is most useful when globbing, it always you to add and remove groups en masse. 
+
 
